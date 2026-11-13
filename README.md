@@ -29,6 +29,7 @@
 +---------------------+-------------------------------------------------------+
 | METRIC              | IMPACT & CONTEXT                                      |
 +---------------------+-------------------------------------------------------+
+| 0.9039 AUROC        | Multimodal CXR Late Fusion (+11 occult cases caught)  |
 | 632x Throughput     | LightGBM inference on Jetson AGX Thor ARM64 vs Cloud  |
 | 98.6% Latency Cut   | Automated research & playbook generation (18h -> 15m) |
 | 99/100 Lighthouse   | Next.js SSR, image preloading, and 1.2s LCP           |
@@ -57,10 +58,10 @@
 - Optimized LightGBM inference for ARM64 CPUs via advanced profiling, achieving a **632x throughput advantage** over cloud equivalents
 - Surfaced real-time edge telemetry and DDoS classifications on a Next.js dashboard with GraphQL subscriptions
 
-**SAE Formula Electric Team — UIC** | *Rust / C++ / CAN Bus / Telemetry*
-- Technical Software Lead; engineered telemetry pipelines monitoring vehicle speed and throttle-pedal position (0–100%)
-- Programmed real-time embedded control loops in C++ and migrated safety-critical firmware to Rust for race-free concurrency
-- Developed ECU-to-sensor communication interfaces over CAN Bus
+**SAE Formula Electric Team — UIC** | *Rust / C++ / STM32 / CAN Bus / Telemetry*
+- Technical Software Lead; built working interrupt-driven Rust firmware on STM32 using prioritized interrupt handlers, non-blocking state machines, timers, and DMA for sensor polling
+- Designed robust inter-ECU communication protocols and sensor interfaces over CAN Bus
+- Engineered real-time telemetry pipelines monitoring vehicle velocity and throttle-pedal position (0–100%)
 
 **P2P Crypto Wallet & Mobile Banking** | *Go / Node.js / PostgreSQL / BIP39 / TOTP*
 - Protected transaction consistency during concurrent transfers in Go and Node.js with PostgreSQL ACID compliance and `SELECT FOR UPDATE` row locks
@@ -107,7 +108,11 @@
 
 **Chicago Tech Circle** | *Machine Learning Research Collaborator*
 *Sept 2026 – Present | Chicago, IL*
-- Reviewing chest X-ray and visceral-fat literature to guide feature engineering for an early-stage Python/PyTorch study predicting type 2 diabetes risk.
+- **Computer Vision Backbone:** Extracted cardiothoracic representations from frontal radiographs using TorchXRayVision's pretrained DenseNet-121 (`densenet121-res224-all`); built 224×224 aspect-preserving letterboxing pipeline to preserve true thoracic silhouettes.
+- **Defeating Scanner Artifacts:** Implemented clinical augmentations (±7° rotations, contrast jitter; strictly prohibiting horizontal flips to maintain anatomical cardiac orientation), collapsing train/val loss generalization gap from 0.50 down to 0.04.
+- **Multimodal Late Fusion (0.9039 AUROC):** Fused vision risk scores with clinical tabular predictors (Age, BMI, Sex, Married, SDI modeled via GBDT), outperforming clinical baseline (0.8929 AUROC) and catching **+11 occult diabetic patients** with silent cardiomegaly or vascular calcification missed by paperwork alone.
+- **"Jenga" Feature Ablation:** Verified Age (-0.126 AUC) and BMI (-0.052 AUC) as core anchors, proved CXR imaging as an orthogonal booster (+4.7% recall lift), and pruned 7 collinear census sub-scores to push model performance past 0.90.
+- **Statistical Rigor:** Enforced patient-grouped `StratifiedGroupKFold` cross-validation (N = 758 dev cohort, 252 pos) preventing cross-fold patient scan leakage; verified orthogonal diagnostic signal through low vision-tabular prediction correlation (r = 0.169).
 
 **University of Illinois Chicago** | *Undergraduate Software Research Intern*
 *Jun 2024 – Jul 2024 | Chicago, IL*
